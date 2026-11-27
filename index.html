@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de préstamo personal · Prototipo BCP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 44 44">
+    <rect width="40" height="40" rx="10" fill="#0a2f94"/>
+    <g fill="#fff"><rect x="9" y="17" width="3" height="10" rx="1.5" opacity=".7"/><rect x="14.5" y="12" width="3" height="20" rx="1.5"/><rect x="20" y="15" width="3" height="14" rx="1.5" opacity=".85"/><rect x="25.5" y="10" width="3" height="22" rx="1.5"/><rect x="31" y="16" width="3" height="12" rx="1.5" opacity=".7"/></g>
+    <circle cx="36" cy="36" r="6" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="contenedor">
+    <a class="marca" href="#inicio"><svg><use href="#logo"/></svg>Simulador de préstamo</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#simulador">Simulador</a>
+      <a href="#comparar">Comparar plazos</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#conceptos">Conceptos</a>
+    </nav>
+    <a class="btn" href="#simulador">Simular</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="contenedor">
+      <div>
+        <h1>Simula tu préstamo y conoce tu cuota al instante</h1>
+        <p class="sub">Elige el monto y el plazo que necesitas. Te mostramos cuánto pagarías cada mes y si calificas.</p>
+        <div class="hero-botones">
+          <a class="btn btn-grande" href="#simulador">Simular ahora</a>
+          <a class="enlace-sub" href="#conceptos">Cómo se calcula</a>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Resultado inmediato</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Cronograma mes a mes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>Reglas claras y probadas</li>
+        </ul>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="circulo"></div><div class="naranja"></div>
+        <div class="telefono">
+          <small>Tu cuota mensual</small>
+          <div class="monto"><span>S/</span><b id="heroCuota">916.80</b></div>
+          <div class="barra"><i id="heroBarra"></i></div>
+          <span class="insignia" id="heroInsignia">Elegible</span>
+          <span class="falso-btn">Simular</span>
+        </div>
+        <div class="chip-flota chip-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Hasta 60 meses</div>
+        <div class="chip-flota chip-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a1.8 1.8 0 010 3.6h-2.6a1.8 1.8 0 000 3.6H15"/></svg>De S/ 1,000 a S/ 50,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="seccion gris" id="simulador">
+    <div class="contenedor">
+      <h2>Simula tu préstamo personal</h2>
+      <p class="sub">Mueve los controles y mira cómo cambia tu cuota. El resultado se actualiza solo.</p>
+
+      <div class="sim-grid">
+        <div class="tarjeta formulario">
+          <div class="titulo-tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a1.8 1.8 0 010 3.6h-2.6a1.8 1.8 0 000 3.6H15"/></svg></span>
+            <h3>¿Cuánto necesitas?</h3>
+          </div>
+          <p class="nota">Desde S/ 1,000 hasta S/ 50,000, en 6 a 60 meses.</p>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label for="monto"><b>Monto del préstamo</b><small>Mueve la barra o escribe el monto</small></label>
+              <div class="num-box" id="boxMonto"><span>S/</span><input id="monto" type="number" inputmode="decimal" min="1000" max="50000" step="100" value="10000"></div>
+            </div>
+            <input type="range" id="rangoMonto" min="1000" max="50000" step="500" value="10000" aria-label="Monto del préstamo">
+            <div class="extremos"><span>S/ 1,000</span><span>S/ 50,000</span></div>
+            <div class="chips" id="chipsMonto">
+              <button type="button" class="chip" data-monto="5000">S/ 5,000</button>
+              <button type="button" class="chip" data-monto="10000">S/ 10,000</button>
+              <button type="button" class="chip" data-monto="20000">S/ 20,000</button>
+              <button type="button" class="chip" data-monto="35000">S/ 35,000</button>
+            </div>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label for="plazo"><b>Plazo</b><small>¿En cuántos meses lo pagas?</small></label>
+              <div class="num-box" id="boxPlazo"><input id="plazo" type="number" inputmode="numeric" min="6" max="60" step="1" value="12"><span>meses</span></div>
+            </div>
+            <input type="range" id="rangoPlazo" min="6" max="60" step="1" value="12" aria-label="Plazo en meses">
+            <div class="extremos"><span>6 meses</span><span>60 meses</span></div>
+            <div class="chips" id="chipsPlazo">
+              <button type="button" class="chip" data-plazo="12">1 año</button>
+              <button type="button" class="chip" data-plazo="24">2 años</button>
+              <button type="button" class="chip" data-plazo="36">3 años</button>
+              <button type="button" class="chip" data-plazo="48">4 años</button>
+              <button type="button" class="chip" data-plazo="60">5 años</button>
+            </div>
+          </div>
+
+          <div class="campo">
+            <div class="campo-cab">
+              <label for="tasa"><b>Tasa anual</b><small>Escribe 18 para una tasa de 18%</small></label>
+              <div class="num-box" id="boxTasa"><input id="tasa" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="18"><span>%</span></div>
+            </div>
+          </div>
+
+          <div class="campo dos-cols">
+            <div>
+              <div class="campo-cab">
+                <label for="edad"><b>Tu edad</b><small>De 18 a 70 años</small></label>
+                <div class="num-box" id="boxEdad"><input id="edad" type="number" inputmode="numeric" min="0" max="120" step="1" value="30"><span>años</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="campo-cab">
+                <label for="ingreso"><b>Ingreso mensual</b><small>Lo que ganas al mes</small></label>
+                <div class="num-box" id="boxIngreso"><span>S/</span><input id="ingreso" type="number" inputmode="decimal" min="0" step="100" value="3000"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarjeta resultado" aria-live="polite">
+          <div class="res-cab">
+            <span>Tu cuota mensual sería de</span>
+            <div class="cuota-grande"><span class="mon">S/</span><span class="num" id="cuotaGrande">916.80</span></div>
+            <small id="cuotaPlazo">al mes, durante 12 meses</small>
+          </div>
+          <div class="banner" id="banner">
+            <span class="emoji" id="bannerEmoji">🎉</span>
+            <div><b id="bannerTitulo">Elegible</b><p id="bannerTexto"></p></div>
+          </div>
+          <div class="res-cuerpo">
+            <h4>Qué parte de tu ingreso va a la cuota</h4>
+            <div class="pista"><div class="barra"><i id="barraIngreso"></i></div><span class="marca-tope"></span></div>
+            <div class="etiquetas"><span>0%</span><span class="tope">tope 40%</span><span class="valor" id="etiquetaPct">0%</span></div>
+            <div class="dinero">
+              <h4>A dónde va tu dinero</h4>
+              <div class="barra-dinero"><i id="barraPrestamo"></i><i></i></div>
+              <div class="leyenda">
+                <div><i style="background:var(--blue)"></i>Préstamo<b id="dPrestamo">S/ 0.00</b></div>
+                <div><i style="background:var(--orange)"></i>Intereses<b id="dIntereses">S/ 0.00</b></div>
+                <div>Total a pagar<b id="dTotal">S/ 0.00</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAR PLAZOS -->
+  <section class="seccion" id="comparar">
+    <div class="contenedor">
+      <h2>Compara según el plazo</h2>
+      <p class="sub">Mismo monto y misma tasa, con distintos plazos. Toca uno para usarlo en tu simulación.</p>
+      <div class="planes" id="planes"></div>
+    </div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section class="seccion gris" id="cronograma">
+    <div class="contenedor">
+      <h2>Tu cronograma de pagos</h2>
+      <p class="sub">Mira cuánto de cada cuota es capital y cuánto es interés (método francés).</p>
+      <p class="solo-impresion" id="resumenImpresion"></p>
+      <p class="solo-impresion">Simulación educativa del prototipo (Laboratorio 12). No constituye una oferta de crédito.</p>
+      <div class="acciones">
+        <button type="button" class="btn btn-borde" id="btnCsv">Descargar para Excel (CSV)</button>
+        <button type="button" class="btn btn-borde" id="btnPdf">Imprimir o guardar PDF</button>
+      </div>
+      <div class="tabla-caja">
+        <table>
+          <thead><tr><th>Mes</th><th>Cuota</th><th>Capital</th><th>Interés</th><th>Saldo</th></tr></thead>
+          <tbody id="cuerpoCronograma"></tbody>
+          <tfoot id="pieCronograma"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTOS -->
+  <section class="seccion" id="conceptos">
+    <div class="contenedor">
+      <h2>Conceptos clave</h2>
+      <p class="sub">Lo básico para entender tu préstamo, en palabras simples.</p>
+      <div class="conceptos">
+        <article class="tarjeta concepto"><span class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><h3>Cuota mensual</h3><p>Lo que pagas cada mes hasta terminar tu préstamo. En este simulador es siempre la misma.</p></article>
+        <article class="tarjeta concepto"><span class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Capital</h3><p>La parte de tu cuota que reduce lo que pediste prestado.</p></article>
+        <article class="tarjeta concepto"><span class="icono"><svg viewBox="0 0 24 24"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></span><h3>Interés</h3><p>Lo que cuesta usar el dinero del banco. Al inicio pagas más interés y con el tiempo menos.</p></article>
+        <article class="tarjeta concepto"><span class="icono"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><h3>Tasa anual</h3><p>El porcentaje que se cobra por un año. Una tasa más baja hace tu cuota más barata.</p></article>
+        <article class="tarjeta concepto"><span class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span><h3>Tope del 40%</h3><p>En este prototipo, tu cuota no puede pasar del 40% de tu ingreso mensual para que te alcance para vivir.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div class="pie-grid">
+      <div>
+        <a class="marca" href="#inicio"><svg><use href="#logo"/></svg>Simulador de préstamo</a>
+        <p class="desc">Prototipo académico inspirado en el BCP. Calcula la cuota mensual de un préstamo personal y evalúa si la solicitud es elegible con reglas claras y probadas.</p>
+      </div>
+      <div>
+        <h5>Proyecto</h5>
+        <ul><li>Laboratorio 12 · Ingeniería de Software</li><li>Grupo N.º 1</li><li>Versión v0.2.0</li></ul>
+      </div>
+      <div>
+        <h5>Enlaces</h5>
+        <ul>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#cronograma">Cronograma de pagos</a></li>
+          <li><a href="#conceptos">Conceptos</a></li>
+          <li><a href="tests.html">Pruebas automatizadas</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="aviso">Reglas del prototipo (no son políticas oficiales del BCP): edad de 18 a 70 años y cuota de hasta 40% del ingreso mensual. Esta simulación es solo educativa y no constituye una oferta de crédito.</p>
+  </div>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

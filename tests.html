@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pruebas automatizadas · Laboratorio 12</title>
+<style>
+  body{font-family:Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 16px;color:#1a1a1a}
+  h1{color:#002a8d} h2{margin-top:32px}
+  table{width:100%;border-collapse:collapse} td,th{border:1px solid #ccd;padding:8px;text-align:left}
+  th{background:#002a8d;color:#fff}
+  .pasa{color:#1e7a45;font-weight:bold} .falla{color:#c0392b;font-weight:bold}
+  #resumen{font-size:22px;font-weight:bold;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>Pruebas automatizadas</h1>
+<div id="resumen"></div>
+<div id="grupos"></div>
+<script src="logic.js"></script>
+<script src="tests.js"></script>
+<script>
+const resultados = ejecutar({ calcularCuota, evaluarElegibilidad, validarPlazo, porcentajeIngreso });
+const grupos = {};
+resultados.forEach(r => (grupos[r.grupo] = grupos[r.grupo] || []).push(r));
+let html = "";
+for (const [titulo, filas] of Object.entries(grupos)) {
+  html += "<h2>" + titulo + "</h2><table><tr><th>ID</th><th>Requisito</th><th>Descripción</th><th>Estado</th></tr>";
+  filas.forEach(r => {
+    html += "<tr><td>" + r.id + "</td><td>" + r.req + "</td><td>" + r.desc + (r.detalle ? " (" + r.detalle + ")" : "") +
+      '</td><td class="' + (r.ok ? "pasa" : "falla") + '">' + (r.ok ? "Pasa" : "Falla") + "</td></tr>";
+  });
+  html += "</table>";
+}
+document.getElementById("grupos").innerHTML = html;
+const pasan = resultados.filter(r => r.ok).length;
+const resumen = document.getElementById("resumen");
+resumen.textContent = pasan + " de " + resultados.length + " pruebas pasan";
+resumen.className = pasan === resultados.length ? "pasa" : "falla";
+</script>
+</body>
+</html>
